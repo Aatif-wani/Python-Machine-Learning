@@ -1,4 +1,4 @@
-# range(start,stop,step)
+# # range(start,stop,step)
 counter =1
 while counter <=5:
         print("APna collage")
@@ -55,12 +55,15 @@ sport = {1, 2, 3, 4, 5, 4} #since len = 6
 print(len(sport))  #but 5 since 4 duplicate
 
 ############################################################ DICT:
-pointer ={"Maths" :9,"EDC" : 7,"lab" : 8}
-pointer["lab"] = 9
+pointer ={"Maths" :9,"EDC" : 7,"lab" : {1 : 8 , 2 : 9, 3 : 10}}
 print(pointer["lab"])
 for m in pointer:
        print(m, pointer[m])
-############################################################ EX:5:
+pairs = list(pointer.items()) ##returns in tuples that is inside a list
+print(pairs[2])
+pointer["lab"] = 9
+
+########################################################### EX:5:
 row = [101, 105, 102, 101, 108, 105, 110]
 unique_row =set(row)
 print("the unique rows are", unique_row)
@@ -111,21 +114,27 @@ print(count)
      
 ###########################################
 # def prime():
-n = int(input("ENTER the number:"))   
-for i in range(1,n):
-        if(n == 1):
-            print("The number is neither prime nor non-prime")
-        elif(n / i == 1 or n /i == n):
-                print("The number is prime")
-        else:
-                print("The number is non-prime") 
+n = int(input("ENTER the number:"))  
+if(n <= 1):
+       print("The number is neither prime nor non-prime")
+else:
 
+       for i in range(2,n):
+              if(n%i == 0):
+                     print("the number is composite")
+                     break
+              else:
+                     print("the number is prime")
+              
+               
+#######################################################################
+def avg(marks):
+       avg = sum(marks) / len(marks)
+       return avg
 
+s_marks = [90, 91, 92, 93]
+result = avg(s_marks)
+print("average marks:", result)
+
+ 
         
-       
-
-
-
-       
-
-       
